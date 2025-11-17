@@ -6,11 +6,13 @@ class OrderPageLocators:
     LAST_NAME_INPUT = (By.XPATH, "//input[@placeholder='* Фамилия']")
     ADDRESS_INPUT = (By.XPATH, "//input[@placeholder='* Адрес: куда привезти заказ']")
     METRO_SELECTOR = (By.XPATH, "//input[@placeholder='* Станция метро']") 
+    METRO_OPTION = (By.XPATH, "//div[contains(@class, 'Order_Text__2broi') and text()='{metro}']/parent::button/parent::li")
     PHONE_INPUT = (By.XPATH, "//input[@placeholder='* Телефон: на него позвонит курьер']")
     
     NEXT_BUTTON = (By.XPATH, "//button[text()='Далее']")
 
     DATE_INPUT = (By.XPATH, "//input[@placeholder='* Когда привезти самокат']") 
+    DATE_OPTION = (By.XPATH,  "//div[text()='{date}']")
 
     PERIOD_SELECTOR = (By.CLASS_NAME, "Dropdown-arrow") 
     PERIOD_ONE = (By.XPATH, "//div[contains(@class, 'Dropdown-option') and text()='сутки']")
@@ -25,4 +27,3 @@ class OrderPageLocators:
     SUCCESS_TITLE = (By.XPATH, "//div[contains(@class, 'Order_ModalHeader') and starts-with(text(), 'Заказ оформлен')]")
     VIEW_BUTTON = (By.XPATH, "//button[text()='Посмотреть статус']") 
 
-    SCOOTER_LOGO = (By.CLASS_NAME, "Header_LogoScooter__3lsAR")

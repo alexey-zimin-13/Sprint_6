@@ -1,10 +1,11 @@
 import pytest
 from pages.main_page import MainPage
 from data import EXPECTED_ANSWERS
+import allure
 
-@pytest.mark.usefixtures("driver")
 class TestMainPage:
 
+    @allure.title("Проверка текста ответа {question_num} в разделе 'Вопросы о важном'")
     @pytest.mark.parametrize("question_num", [0, 1, 2, 3, 4, 5, 6, 7])
     def test_faq_answer(self, driver, question_num):
         main_page = MainPage(driver)

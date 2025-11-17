@@ -3,10 +3,11 @@ from pages.order_page import OrderPage
 from pages.main_page import MainPage
 from data import ORDER_DATA_SET_1, ORDER_DATA_SET_2
 from urls import *
+import allure
 
-@pytest.mark.usefixtures("driver")
 class TestOrderPage:
 
+    @allure.title("Проверка позитивного сценария оформления заказа (набор данных {order_data})")
     @pytest.mark.parametrize("order_data", [ORDER_DATA_SET_1, ORDER_DATA_SET_2])
     def test_complete_order_flow(self, driver, order_data):
         main_page = MainPage(driver)
@@ -37,6 +38,7 @@ class TestOrderPage:
             "Не появилось сообщение об успешном оформлении заказа"
         )
 
+    @allure.title("Проверка перехода на главную страницу при клике по логотипу 'Самокат'")
     def test_click_scooter_logo(self, driver):
         main_page = MainPage(driver)
         main_page.open_page()
@@ -48,6 +50,7 @@ class TestOrderPage:
         current_url = driver.current_url.lower()
         assert current_url == BASE_URL
 
+    @allure.title("Проверка открытия вкладки Дзен  при клике по логотипу 'Яндекс'")
     def test_click_yandex_logo(self, driver):
         main_page = MainPage(driver)
         main_page.open_page()
